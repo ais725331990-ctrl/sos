@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เว็บไซต์แนะนำตัวของฉัน</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Segoe UI", Tahoma, sans-serif;
+            background: linear-gradient(to bottom, #4fc3f7, #0277bd);
+            color: white;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* หัวเว็บไซต์ */
+        header {
+            text-align: center;
+            padding: 60px 20px 40px;
+            background: rgba(0, 105, 148, 0.35);
+        }
+
+        header h1 {
+            font-size: 45px;
+            margin-bottom: 10px;
+            text-shadow: 3px 3px 5px #004d70;
+        }
+
+        header p {
+            font-size: 20px;
+        }
+
+        /* เมนู */
+        nav {
+            background: rgba(0, 77, 112, 0.7);
+            text-align: center;
+            padding: 15px;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #ffeb3b;
+        }
+
+        /* กล่องเนื้อหา */
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            padding: 40px 20px 150px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.18);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 25px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 25px rgba(0, 50, 80, 0.25);
+        }
+
+        .card h2 {
+            color: #fff59d;
+            margin-bottom: 15px;
+            font-size: 28px;
+        }
+
+        .card p {
+            font-size: 18px;
+            line-height: 1.8;
+        }
+
+        /* รายการเพลงและสถานที่ */
+        .favorite {
+            background: rgba(0, 80, 120, 0.3);
+            padding: 15px;
+            border-radius: 15px;
+            margin-top: 15px;
+        }
+
+        .favorite h3 {
+            margin-bottom: 8px;
+            color: #ffffff;
+        }
+
+        /* สัตว์น้ำ */
+        .fish {
+            position: fixed;
+            font-size: 45px;
+            z-index: 1;
+            animation: swim 15s linear infinite;
+        }
+
+        .fish1 {
+            top: 25%;
+            left: -80px;
+        }
+
+        .fish2 {
+            top: 55%;
+            left: -100px;
+            font-size: 55px;
+            animation-duration: 20s;
+            animation-delay: 3s;
+        }
+
+        .fish3 {
+            top: 75%;
+            left: -80px;
+            font-size: 40px;
+            animation-duration: 17s;
+            animation-delay: 6s;
+        }
+
+        @keyframes swim {
+            0% {
+                transform: translateX(-100px);
+            }
+
+            50% {
+                transform: translateX(55vw) translateY(-30px);
+            }
+
+            100% {
+                transform: translateX(110vw) translateY(20px);
+            }
+        }
+
+        /* ฟองอากาศ */
+        .bubble {
+            position: fixed;
+            bottom: -50px;
+            background: rgba(255, 255, 255, 0.35);
+            border-radius: 50%;
+            animation: bubbleUp 8s linear infinite;
+            z-index: 0;
+        }
+
+        .bubble:nth-child(1) {
+            width: 20px;
+            height: 20px;
+            left: 10%;
+            animation-duration: 7s;
+        }
+
+        .bubble:nth-child(2) {
+            width: 12px;
+            height: 12px;
+            left: 30%;
+            animation-duration: 9s;
+            animation-delay: 2s;
+        }
+
+        .bubble:nth-child(3) {
+            width: 28px;
+            height: 28px;
+            left: 60%;
+            animation-duration: 8s;
+            animation-delay: 1s;
+        }
+
+        .bubble:nth-child(4) {
+            width: 15px;
+            height: 15px;
+            left: 85%;
+            animation-duration: 10s;
+            animation-delay: 3s;
+        }
+
+        @keyframes bubbleUp {
+            0% {
+                bottom: -50px;
+                opacity: 0;
+            }
+
+            20% {
+                opacity: 1;
+            }
+
+            100% {
+                bottom: 110%;
+                opacity: 0;
+                transform: translateX(50px);
+            }
+        }
+
+        /* ส่วนพื้นทะเล */
+        .ocean-floor {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: linear-gradient(to top, #005b45, #00897b);
+            z-index: 2;
+            border-radius: 50% 50% 0 0;
+        }
+
+        .coral {
+            position: absolute;
+            bottom: 15px;
+            font-size: 45px;
+        }
+
+        .coral1 {
+            left: 10%;
+        }
+
+        .coral2 {
+            left: 45%;
+        }
+
+        .coral3 {
+            right: 10%;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: rgba(0, 60, 90, 0.7);
+            position: relative;
+            z-index: 5;
+        }
+
+        /* รองรับโทรศัพท์ */
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 32px;
+            }
+
+            nav a {
+                margin: 0 6px;
+                font-size: 14px;
+            }
+
+            .card {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- สัตว์น้ำ -->
+    <div class="fish fish1">🐠</div>
+    <div class="fish fish2">🐟</div>
+    <div class="fish fish3">🐬</div>
+
+    <!-- ฟองอากาศ -->
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+
+    <!-- หัวเว็บไซต์ -->
+    <header>
+        <h1>🌊 เว็บไซต์แนะนำตัวของฉัน 🌊</h1>
+        <p>ยินดีต้อนรับสู่โลกใต้ท้องทะเลของฉัน 🐠</p>
+    </header>
+
+    <!-- เมนู -->
+    <nav>
+        <a href="#profile">ประวัติส่วนตัว</a>
+        <a href="#music">เพลงที่ชอบ</a>
+        <a href="#place">สถานที่ที่ชอบ</a>
+    </nav>
+
+    <main class="container">
+
+        <!-- ประวัติส่วนตัว -->
+        <section class="card" id="profile">
+            <h2>👤 ประวัติส่วนตัว</h2>
+
+            <p>
+                สวัสดีค่ะ ฉันชื่อ <strong>ทัศนีย์ เที่ยงเกตุ</strong>
+                <br>
+                ชื่อเล่น: ______แป้ง____
+                <br>
+                อายุ: ____19______ ปี
+                <br>
+                งานอดิเรก: _____ฟังเพลง_____
+                <br>
+                ความสนใจ: ___ดนตรี_______
+            </p>
+        </section>
+
+        <!-- เพลงที่ชอบ -->
+        <section class="card" id="music">
+            <h2>🎵 เพลงที่ชอบ</h2>
+
+            <div class="favorite">
+                <h3>🎧 เพลงโปรดของฉัน</h3>
+                <p>
+                    ชื่อเพลง: ___จงหนีไป_________________<br>
+                    ศิลปิน: ______วสันต์17______________
+                </p>
+            </div>
+
+                    </section>
+
+        <!-- สถานที่ที่ชอบ -->
+        <section class="card" id="place">
+            <h2>📍 สถานที่ที่ชอบ</h2>
+
+            <div class="favorite">
+                <h3>🏝️ สถานที่โปรด</h3>
+                <p>
+                    สถานที่: ______ทะเล______________
+                    <br>
+                    เหตุผลที่ชอบ:
+                    ___________สงบ_____________________
+                    <br>
+                    
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- พื้นทะเล -->
+    <div class="ocean-floor">
+        <div class="coral coral1">🪸 🐚</div>
+        <div class="coral coral2">🪸 🐙</div>
+        <div class="coral coral3">🪸 🐚</div>
+    </div>
+
+    <footer>
+        <p>🌊 ขอบคุณที่เข้ามาเยี่ยมชมเว็บไซต์ของฉัน 🐬</p>
+    </footer>
+
+</body>
+</html>
